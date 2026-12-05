@@ -624,6 +624,11 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
 
         btnBackToCart.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnBackToCart.setText("Back to Cart");
+        btnBackToCart.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackToCartActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout pnlOrderSummaryLayout = new javax.swing.GroupLayout(pnlOrderSummary);
         pnlOrderSummary.setLayout(pnlOrderSummaryLayout);
@@ -738,11 +743,18 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
 
     private void btnViewCartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewCartActionPerformed
         // TODO add your handling code here:
+          TabMain.setSelectedComponent(PnlCart);
     }//GEN-LAST:event_btnViewCartActionPerformed
 
     private void btnContinueShoppingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnContinueShoppingActionPerformed
         // TODO add your handling code here:
+           TabMain.setSelectedComponent(PnlMenu);
     }//GEN-LAST:event_btnContinueShoppingActionPerformed
+
+    private void btnBackToCartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackToCartActionPerformed
+        // TODO add your handling code here:
+                TabMain.setSelectedComponent(PnlCart);
+    }//GEN-LAST:event_btnBackToCartActionPerformed
 
     /**
      * @param args the command line arguments
