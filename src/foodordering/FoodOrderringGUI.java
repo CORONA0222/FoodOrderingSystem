@@ -689,6 +689,11 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
         btnPlaceOrder.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnPlaceOrder.setForeground(new java.awt.Color(255, 255, 255));
         btnPlaceOrder.setText("Place Order");
+        btnPlaceOrder.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPlaceOrderActionPerformed(evt);
+            }
+        });
 
         btnBackToCart.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnBackToCart.setText("Back to Cart");
@@ -997,6 +1002,45 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
         TabMain.setSelectedComponent(PnlCheckout);
     }
     }//GEN-LAST:event_btnCheckoutActionPerformed
+
+    private void btnPlaceOrderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPlaceOrderActionPerformed
+        // TODO add your handling code here:
+        // Retrieve the customer details from the GUI
+    String name = txtCustomerName.getText().trim();
+    String phone = txtPhone.getText().trim();
+    String address = txtAddress.getText().trim();
+
+    // Check whether the cart is empty
+    if (cart.getItems().isEmpty()) {
+
+        JOptionPane.showMessageDialog(this,
+                "Your cart is empty!");
+
+    // Check whether the customer name is empty
+    } else if (name.isEmpty()) {
+
+        JOptionPane.showMessageDialog(this,
+                "Please enter your name!");
+
+    // Check whether the phone number contains 10 digits
+    } else if (!phone.matches("[0-9]{10}")) {
+
+        JOptionPane.showMessageDialog(this,
+                "Please enter a valid 10-digit phone number!");
+
+    // Check whether the delivery address is empty
+    } else if (address.isEmpty()) {
+
+        JOptionPane.showMessageDialog(this,
+                "Please enter your delivery address!");
+
+    } else {
+
+        // All customer details passed the validation
+        JOptionPane.showMessageDialog(this,
+                "Customer details are valid!");
+    }
+    }//GEN-LAST:event_btnPlaceOrderActionPerformed
 
     /**
      * @param args the command line arguments
