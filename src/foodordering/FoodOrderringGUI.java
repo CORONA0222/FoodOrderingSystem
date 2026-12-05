@@ -9,12 +9,36 @@ package foodordering;
  * @author kavin
  */
 public class FoodOrderringGUI extends javax.swing.JFrame {
+            // Create food objects
+    private Food burger = new Food(101, "Burger", 650);
+    private Food pizza = new Food(102, "Pizza", 1200);
+
+    // Create drink object
+    private Drink cocaCola = new Drink(201, "Coca Cola", 250);
+
+    // Create a shared shopping cart object
+    private Cart cart = new Cart();
 
     /**
      * Creates new form FoodOrderringGUI
      */
     public FoodOrderringGUI() {
+            // Test the Burger object
+    System.out.println(burger.getName());
+    System.out.println(burger.getPrice());
+
+    // Test the Pizza object
+    System.out.println(pizza.getName());
+    System.out.println(pizza.getPrice());
+
+    // Test the Coca Cola object
+    System.out.println(cocaCola.getName());
+    System.out.println(cocaCola.getPrice());
+
+    // Check the initial shopping cart total
+    System.out.println("Cart Total: " + cart.calculateTotal());
         initComponents();
+        
     }
 
     /**
