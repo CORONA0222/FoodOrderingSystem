@@ -495,6 +495,11 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
 
         btnRemoveItem.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnRemoveItem.setText("\tRemove Item");
+        btnRemoveItem.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRemoveItemActionPerformed(evt);
+            }
+        });
 
         btnClearCart.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnClearCart.setText("\tClear Cart");
@@ -889,6 +894,31 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
                 "Quantity updated successfully!");
     }
     }//GEN-LAST:event_btnUpdateQuantityActionPerformed
+
+    private void btnRemoveItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveItemActionPerformed
+        // TODO add your handling code here:
+           // Get the selected row index
+    int index = tblCart.getSelectedRow();
+
+    // Check whether an item is selected
+    if (index == -1) {
+
+        JOptionPane.showMessageDialog(this,
+                "Please select an item to remove!");
+
+    } else {
+
+        // Remove the selected item from the backend cart
+        cart.removeItem(index);
+
+        // Update the table and grand total
+        refreshCart();
+
+        // Display a confirmation message
+        JOptionPane.showMessageDialog(this,
+                "Item removed successfully!");
+    }
+    }//GEN-LAST:event_btnRemoveItemActionPerformed
 
     /**
      * @param args the command line arguments
