@@ -19,7 +19,9 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
 
     // Create a shared shopping cart object
     private Cart cart = new Cart();
-
+        // Starting order ID
+        private int orderId = 1001;
+        
     /**
      * Creates new form FoodOrderringGUI
      */
@@ -1036,10 +1038,22 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
 
     } else {
 
-        // All customer details passed the validation
-        JOptionPane.showMessageDialog(this,
-                "Customer details are valid!");
-    }
+    // Create a Customer object
+    Customer customer = new Customer(name, phone, address);
+
+    // Create an Order object
+    Order order = new Order(orderId, customer, cart);
+
+    // Display order details for testing
+    order.displayOrder();
+
+    // Display confirmation message
+    JOptionPane.showMessageDialog(this,
+            "Order created successfully!");
+
+    // Increase the order ID for the next order
+    orderId++;
+}
     }//GEN-LAST:event_btnPlaceOrderActionPerformed
 
     /**
