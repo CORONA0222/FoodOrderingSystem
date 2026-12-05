@@ -1036,7 +1036,8 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this,
                 "Please enter your delivery address!");
 
-    } else {
+    } 
+    else {
 
     // Create a Customer object
     Customer customer = new Customer(name, phone, address);
@@ -1044,12 +1045,30 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
     // Create an Order object
     Order order = new Order(orderId, customer, cart);
 
-    // Display order details for testing
-    order.displayOrder();
+    // Create the order confirmation message
+    String receipt = "Order placed successfully!\n\n"
+            + "Order ID: " + order.getOrderId() + "\n"
+            + "Customer Name: " + customer.getName() + "\n"
+            + "Phone Number: " + customer.getPhone() + "\n"
+            + "Delivery Address: " + customer.getAddress() + "\n\n"
 
-    // Display confirmation message
+            + "Subtotal: Rs. "
+            + String.format("%.2f", order.calculateSubtotal()) + "\n"
+
+            + "Delivery Fee: Rs. "
+            + String.format("%.2f", order.getDeliveryFee()) + "\n"
+
+            + "Final Total: Rs. "
+            + String.format("%.2f", order.calculateFinalTotal()) + "\n\n"
+
+            + "Payment: Cash on Delivery\n\n"
+            + "Thank you for your order!";
+
+    // Display the order confirmation
     JOptionPane.showMessageDialog(this,
-            "Order created successfully!");
+            receipt,
+            "Order Confirmation",
+            JOptionPane.INFORMATION_MESSAGE);
 
     // Increase the order ID for the next order
     orderId++;
