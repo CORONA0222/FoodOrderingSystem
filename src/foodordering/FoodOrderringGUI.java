@@ -730,7 +730,10 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnOrderNowActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOrderNowActionPerformed
+
         // TODO add your handling code here:
+             TabMain.setSelectedComponent(PnlMenu);
+        
     }//GEN-LAST:event_btnOrderNowActionPerformed
 
     private void btnViewCartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewCartActionPerformed
