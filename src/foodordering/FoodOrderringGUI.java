@@ -503,6 +503,11 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
 
         btnClearCart.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnClearCart.setText("\tClear Cart");
+        btnClearCart.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnClearCartActionPerformed(evt);
+            }
+        });
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jLabel1.setText("Total Cost");
@@ -919,6 +924,38 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
                 "Item removed successfully!");
     }
     }//GEN-LAST:event_btnRemoveItemActionPerformed
+
+    private void btnClearCartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearCartActionPerformed
+        // TODO add your handling code here:
+         // Check whether the shopping cart is already empty
+    if (cart.getItems().isEmpty()) {
+
+        JOptionPane.showMessageDialog(this,
+                "Your cart is already empty!");
+
+    } else {
+
+        // Ask the customer to confirm the action
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Are you sure you want to clear the cart?",
+                "Confirm",
+                JOptionPane.YES_NO_OPTION);
+
+        // Check whether the customer selected Yes
+        if (confirm == JOptionPane.YES_OPTION) {
+
+            // Remove all items from the backend cart
+            cart.clearCart();
+
+            // Update the table and grand total
+            refreshCart();
+
+            // Display a confirmation message
+            JOptionPane.showMessageDialog(this,
+                    "Cart cleared successfully!");
+        }
+    }
+    }//GEN-LAST:event_btnClearCartActionPerformed
 
     /**
      * @param args the command line arguments
