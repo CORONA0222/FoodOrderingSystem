@@ -517,6 +517,11 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
 
         btnCheckout.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         btnCheckout.setText("Proceed to Checkout");
+        btnCheckout.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCheckoutActionPerformed(evt);
+            }
+        });
 
         btnContinueShopping.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         btnContinueShopping.setText("Continue Shopping");
@@ -956,6 +961,42 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
         }
     }
     }//GEN-LAST:event_btnClearCartActionPerformed
+
+    private void btnCheckoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCheckoutActionPerformed
+        // TODO add your handling code here:
+        // Check whether the shopping cart is empty
+    if (cart.getItems().isEmpty()) {
+
+        JOptionPane.showMessageDialog(this,
+                "Your cart is empty. Please add items first!");
+
+    } else {
+
+        // Calculate the total cost of the food items
+        double subtotal = cart.calculateTotal();
+
+        // Set the delivery charge
+        double deliveryFee = 200.0;
+
+        // Calculate the final total
+        double finalTotal = subtotal + deliveryFee;
+
+        // Display the subtotal
+        lblSubtotal.setText("Rs. " +
+                String.format("%.2f", subtotal));
+
+        // Display the delivery fee
+        lblDeliveryFee.setText("Rs. " +
+                String.format("%.2f", deliveryFee));
+
+        // Display the final total
+        lblFinalTotal.setText("Rs. " +
+                String.format("%.2f", finalTotal));
+
+        // Navigate to the Checkout page
+        TabMain.setSelectedComponent(PnlCheckout);
+    }
+    }//GEN-LAST:event_btnCheckoutActionPerformed
 
     /**
      * @param args the command line arguments
