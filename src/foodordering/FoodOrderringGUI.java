@@ -487,6 +487,11 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
 
         btnUpdateQuantity.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnUpdateQuantity.setText("\tUpdate Quantity");
+        btnUpdateQuantity.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnUpdateQuantityActionPerformed(evt);
+            }
+        });
 
         btnRemoveItem.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnRemoveItem.setText("\tRemove Item");
@@ -856,6 +861,34 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
                     JOptionPane.showMessageDialog(this,
                    "Coca Cola added to cart successfully!");
     }//GEN-LAST:event_BtmAddCocacolaActionPerformed
+
+    private void btnUpdateQuantityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateQuantityActionPerformed
+            // TODO add your handling code here:
+             // Get the selected row index
+    int index = tblCart.getSelectedRow();
+
+    // Check whether the customer has selected an item
+    if (index == -1) {
+
+        JOptionPane.showMessageDialog(this,
+                "Please select an item to update!");
+
+    } else {
+
+        // Get the new quantity from the Spinner
+        int quantity = (int) spnNewQuantity.getValue();
+
+        // Update the quantity in the backend cart
+        cart.updateQuantity(index, quantity);
+
+        // Refresh the table and grand total
+        refreshCart();
+
+        // Display confirmation message
+        JOptionPane.showMessageDialog(this,
+                "Quantity updated successfully!");
+    }
+    }//GEN-LAST:event_btnUpdateQuantityActionPerformed
 
     /**
      * @param args the command line arguments

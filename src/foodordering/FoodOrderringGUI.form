@@ -738,6 +738,9 @@
                 </Property>
                 <Property name="text" type="java.lang.String" value="&#x9;Update Quantity"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnUpdateQuantityActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnRemoveItem">
               <Properties>
