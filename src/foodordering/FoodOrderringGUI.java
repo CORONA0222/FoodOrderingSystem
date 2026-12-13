@@ -13,6 +13,11 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
             // Create food objects
     private Food burger = new Food(101, "Burger", 650);
     private Food pizza = new Food(102, "Pizza", 1200);
+    
+            // newly added food items
+    private Food vegBurger = new Food(103, "VegBurger", 500);
+    private Food chickenSoup = new Food(104, "ChickenSoup", 450);
+    private Food vegSub = new Food(105, "VegSub", 600);
 
     // Create drink object
     private Drink cocaCola = new Drink(201, "Coca Cola", 250);
@@ -76,13 +81,8 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         PnlMenu = new javax.swing.JPanel();
         LBFoodMenuSubtitle = new javax.swing.JLabel();
-        PnlCocacola = new javax.swing.JPanel();
-        LBcocaCola = new javax.swing.JLabel();
-        LBcocacola2 = new javax.swing.JLabel();
-        LBcocacolaPrice = new javax.swing.JLabel();
-        spnCocacolaQty = new javax.swing.JSpinner();
-        LBCocacolaQuantity = new javax.swing.JLabel();
-        BtmAddCocacola = new javax.swing.JButton();
+        scrollFoodMenu = new javax.swing.JScrollPane();
+        PnlFoodContainer = new javax.swing.JPanel();
         PnlBurger1 = new javax.swing.JPanel();
         LBburgerIMG1 = new javax.swing.JLabel();
         LBburger1 = new javax.swing.JLabel();
@@ -90,6 +90,13 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
         spnBugerQty1 = new javax.swing.JSpinner();
         LBBurgerQuantity1 = new javax.swing.JLabel();
         BtmAddBurger1 = new javax.swing.JButton();
+        PnlCocacola = new javax.swing.JPanel();
+        LBcocaCola = new javax.swing.JLabel();
+        LBcocacola2 = new javax.swing.JLabel();
+        LBcocacolaPrice = new javax.swing.JLabel();
+        spnCocacolaQty = new javax.swing.JSpinner();
+        LBCocacolaQuantity = new javax.swing.JLabel();
+        BtmAddCocacola = new javax.swing.JButton();
         PnlPizza1 = new javax.swing.JPanel();
         LBPizza1 = new javax.swing.JLabel();
         LBpizza3 = new javax.swing.JLabel();
@@ -98,6 +105,27 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
         LBPizzaQuantity1 = new javax.swing.JLabel();
         BtmAddPizza1 = new javax.swing.JButton();
         btnViewCart = new javax.swing.JButton();
+        PnlVegBurger = new javax.swing.JPanel();
+        LBVegburgerIMG2 = new javax.swing.JLabel();
+        LBVegburger2 = new javax.swing.JLabel();
+        LBVegburgerPrice1 = new javax.swing.JLabel();
+        spnVegBugerQty2 = new javax.swing.JSpinner();
+        LBVegBurgerQuantity2 = new javax.swing.JLabel();
+        BtmVegAddBurger2 = new javax.swing.JButton();
+        PnlChickenSoup1 = new javax.swing.JPanel();
+        LBChickenSoup = new javax.swing.JLabel();
+        LBChickenSoup3 = new javax.swing.JLabel();
+        LBChickenSoupPrice = new javax.swing.JLabel();
+        spnChickenSoupQty3 = new javax.swing.JSpinner();
+        LBChickenSoupQuantity3 = new javax.swing.JLabel();
+        BtmChickenSoup3 = new javax.swing.JButton();
+        PnlVegSub = new javax.swing.JPanel();
+        LBVegSub1 = new javax.swing.JLabel();
+        LBVegSub = new javax.swing.JLabel();
+        LBVegSubPrice1 = new javax.swing.JLabel();
+        spnVegSubQty4 = new javax.swing.JSpinner();
+        spnVegSubQty = new javax.swing.JLabel();
+        btnAddVegisub = new javax.swing.JButton();
         PnlCart = new javax.swing.JPanel();
         lblCartTitle = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -179,34 +207,34 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
                         .addComponent(LBwelcome, javax.swing.GroupLayout.PREFERRED_SIZE, 637, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(PnlHomeLayout.createSequentialGroup()
                         .addGap(293, 293, 293)
-                        .addGroup(PnlHomeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGroup(PnlHomeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(LBsubtitle, javax.swing.GroupLayout.PREFERRED_SIZE, 459, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(PnlHomeLayout.createSequentialGroup()
                                 .addComponent(LBHomeImage, javax.swing.GroupLayout.PREFERRED_SIZE, 494, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(LBsubtitle, javax.swing.GroupLayout.PREFERRED_SIZE, 459, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(PnlHomeLayout.createSequentialGroup()
-                        .addGap(480, 480, 480)
+                        .addGap(473, 473, 473)
                         .addComponent(btnOrderNow)))
-                .addContainerGap(256, Short.MAX_VALUE))
+                .addContainerGap(271, Short.MAX_VALUE))
         );
         PnlHomeLayout.setVerticalGroup(
             PnlHomeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PnlHomeLayout.createSequentialGroup()
                 .addGap(14, 14, 14)
                 .addComponent(LBwelcome, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(LBsubtitle)
                 .addGroup(PnlHomeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(PnlHomeLayout.createSequentialGroup()
-                        .addGap(34, 34, 34)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(LBsubtitle)
+                        .addGap(28, 28, 28)
                         .addComponent(LBHomeImage, javax.swing.GroupLayout.PREFERRED_SIZE, 303, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(PnlHomeLayout.createSequentialGroup()
-                        .addGap(123, 123, 123)
+                        .addGap(154, 154, 154)
                         .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 148, Short.MAX_VALUE)
+                .addGap(55, 55, 55)
                 .addComponent(btnOrderNow)
-                .addGap(25, 25, 25))
+                .addContainerGap(105, Short.MAX_VALUE))
         );
 
         TabMain.addTab("HOME", PnlHome);
@@ -214,72 +242,12 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
         LBFoodMenuSubtitle.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
         LBFoodMenuSubtitle.setText("Available Foods & Drinks");
 
-        LBcocaCola.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/cocacola_160x160.png"))); // NOI18N
+        scrollFoodMenu.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollFoodMenu.setPreferredSize(new java.awt.Dimension(1100, 100));
 
-        LBcocacola2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
-        LBcocacola2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        LBcocacola2.setText("CocaCola");
+        PnlFoodContainer.setLayout(new java.awt.GridLayout(0, 3, 20, 20));
 
-        LBcocacolaPrice.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        LBcocacolaPrice.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        LBcocacolaPrice.setText("Rs : 250");
-
-        spnCocacolaQty.setModel(new javax.swing.SpinnerNumberModel(1, 1, 20, 1));
-
-        LBCocacolaQuantity.setText("Quantity");
-
-        BtmAddCocacola.setBackground(new java.awt.Color(0, 153, 102));
-        BtmAddCocacola.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        BtmAddCocacola.setForeground(new java.awt.Color(255, 255, 255));
-        BtmAddCocacola.setText("Add to Cart");
-        BtmAddCocacola.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        BtmAddCocacola.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtmAddCocacolaActionPerformed(evt);
-            }
-        });
-
-        javax.swing.GroupLayout PnlCocacolaLayout = new javax.swing.GroupLayout(PnlCocacola);
-        PnlCocacola.setLayout(PnlCocacolaLayout);
-        PnlCocacolaLayout.setHorizontalGroup(
-            PnlCocacolaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PnlCocacolaLayout.createSequentialGroup()
-                .addGroup(PnlCocacolaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(PnlCocacolaLayout.createSequentialGroup()
-                        .addGap(23, 23, 23)
-                        .addComponent(LBcocaCola))
-                    .addGroup(PnlCocacolaLayout.createSequentialGroup()
-                        .addGap(69, 69, 69)
-                        .addGroup(PnlCocacolaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(spnCocacolaQty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(LBCocacolaQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(PnlCocacolaLayout.createSequentialGroup()
-                        .addGap(40, 40, 40)
-                        .addComponent(BtmAddCocacola, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(PnlCocacolaLayout.createSequentialGroup()
-                        .addGap(61, 61, 61)
-                        .addGroup(PnlCocacolaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(LBcocacola2)
-                            .addComponent(LBcocacolaPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(49, Short.MAX_VALUE))
-        );
-        PnlCocacolaLayout.setVerticalGroup(
-            PnlCocacolaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PnlCocacolaLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(LBcocaCola)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(LBcocacola2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(LBcocacolaPrice)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(LBCocacolaQuantity)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(spnCocacolaQty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(BtmAddCocacola)
-                .addContainerGap(92, Short.MAX_VALUE))
-        );
+        PnlBurger1.setPreferredSize(new java.awt.Dimension(250, 350));
 
         LBburgerIMG1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/burger_160x160.png"))); // NOI18N
 
@@ -329,7 +297,7 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
                         .addGroup(PnlBurger1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(LBburger1)
                             .addComponent(LBburgerPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(26, Short.MAX_VALUE))
+                .addContainerGap(186, Short.MAX_VALUE))
         );
         PnlBurger1Layout.setVerticalGroup(
             PnlBurger1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -346,8 +314,82 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
                 .addComponent(spnBugerQty1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(BtmAddBurger1)
-                .addContainerGap(74, Short.MAX_VALUE))
+                .addContainerGap(30, Short.MAX_VALUE))
         );
+
+        PnlFoodContainer.add(PnlBurger1);
+
+        PnlCocacola.setPreferredSize(new java.awt.Dimension(250, 350));
+
+        LBcocaCola.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/cocacola_160x160.png"))); // NOI18N
+
+        LBcocacola2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        LBcocacola2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LBcocacola2.setText("CocaCola");
+
+        LBcocacolaPrice.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        LBcocacolaPrice.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LBcocacolaPrice.setText("Rs : 250");
+
+        spnCocacolaQty.setModel(new javax.swing.SpinnerNumberModel(1, 1, 20, 1));
+
+        LBCocacolaQuantity.setText("Quantity");
+
+        BtmAddCocacola.setBackground(new java.awt.Color(0, 153, 102));
+        BtmAddCocacola.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        BtmAddCocacola.setForeground(new java.awt.Color(255, 255, 255));
+        BtmAddCocacola.setText("Add to Cart");
+        BtmAddCocacola.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        BtmAddCocacola.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtmAddCocacolaActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout PnlCocacolaLayout = new javax.swing.GroupLayout(PnlCocacola);
+        PnlCocacola.setLayout(PnlCocacolaLayout);
+        PnlCocacolaLayout.setHorizontalGroup(
+            PnlCocacolaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PnlCocacolaLayout.createSequentialGroup()
+                .addGroup(PnlCocacolaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(PnlCocacolaLayout.createSequentialGroup()
+                        .addGap(69, 69, 69)
+                        .addGroup(PnlCocacolaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(spnCocacolaQty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(LBCocacolaQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(PnlCocacolaLayout.createSequentialGroup()
+                        .addGap(61, 61, 61)
+                        .addGroup(PnlCocacolaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(LBcocacola2)
+                            .addComponent(LBcocacolaPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(PnlCocacolaLayout.createSequentialGroup()
+                        .addGap(40, 40, 40)
+                        .addGroup(PnlCocacolaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(LBcocaCola)
+                            .addComponent(BtmAddCocacola, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(166, Short.MAX_VALUE))
+        );
+        PnlCocacolaLayout.setVerticalGroup(
+            PnlCocacolaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PnlCocacolaLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(LBcocaCola)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LBcocacola2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LBcocacolaPrice)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LBCocacolaQuantity)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(spnCocacolaQty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(BtmAddCocacola)
+                .addContainerGap(24, Short.MAX_VALUE))
+        );
+
+        PnlFoodContainer.add(PnlCocacola);
+
+        PnlPizza1.setPreferredSize(new java.awt.Dimension(250, 350));
 
         LBPizza1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/pizza_160x160.png"))); // NOI18N
 
@@ -374,6 +416,16 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
             }
         });
 
+        btnViewCart.setBackground(new java.awt.Color(0, 153, 51));
+        btnViewCart.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnViewCart.setForeground(new java.awt.Color(255, 255, 255));
+        btnViewCart.setText("View Cart");
+        btnViewCart.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnViewCartActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout PnlPizza1Layout = new javax.swing.GroupLayout(PnlPizza1);
         PnlPizza1.setLayout(PnlPizza1Layout);
         PnlPizza1Layout.setHorizontalGroup(
@@ -389,7 +441,9 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
                                 .addComponent(LBpizza3))
                             .addGroup(PnlPizza1Layout.createSequentialGroup()
                                 .addGap(15, 15, 15)
-                                .addComponent(BtmAddPizza1, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addComponent(BtmAddPizza1, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(45, 45, 45)
+                                .addComponent(btnViewCart, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(PnlPizza1Layout.createSequentialGroup()
                         .addGap(61, 61, 61)
                         .addComponent(LBPizzaPrice1, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -398,7 +452,7 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
                         .addGroup(PnlPizza1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(spnPizzaQty1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(LBPizzaQuantity1, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(51, Short.MAX_VALUE))
+                .addContainerGap(53, Short.MAX_VALUE))
         );
         PnlPizza1Layout.setVerticalGroup(
             PnlPizza1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -414,19 +468,231 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(spnPizzaQty1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(BtmAddPizza1)
-                .addContainerGap(146, Short.MAX_VALUE))
+                .addGroup(PnlPizza1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(BtmAddPizza1)
+                    .addComponent(btnViewCart, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(14, Short.MAX_VALUE))
         );
 
-        btnViewCart.setBackground(new java.awt.Color(0, 153, 51));
-        btnViewCart.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        btnViewCart.setForeground(new java.awt.Color(255, 255, 255));
-        btnViewCart.setText("View Cart");
-        btnViewCart.addActionListener(new java.awt.event.ActionListener() {
+        PnlFoodContainer.add(PnlPizza1);
+
+        PnlVegBurger.setPreferredSize(new java.awt.Dimension(250, 350));
+
+        LBVegburgerIMG2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/vegetable_burger_160x160.png"))); // NOI18N
+
+        LBVegburger2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        LBVegburger2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LBVegburger2.setText("VegBurger");
+
+        LBVegburgerPrice1.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        LBVegburgerPrice1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LBVegburgerPrice1.setText("Rs : 500");
+
+        spnVegBugerQty2.setModel(new javax.swing.SpinnerNumberModel(1, 1, 20, 1));
+
+        LBVegBurgerQuantity2.setText("Quantity");
+
+        BtmVegAddBurger2.setBackground(new java.awt.Color(0, 153, 102));
+        BtmVegAddBurger2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        BtmVegAddBurger2.setForeground(new java.awt.Color(255, 255, 255));
+        BtmVegAddBurger2.setText("Add to Cart");
+        BtmVegAddBurger2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        BtmVegAddBurger2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnViewCartActionPerformed(evt);
+                BtmVegAddBurger2ActionPerformed(evt);
             }
         });
+
+        javax.swing.GroupLayout PnlVegBurgerLayout = new javax.swing.GroupLayout(PnlVegBurger);
+        PnlVegBurger.setLayout(PnlVegBurgerLayout);
+        PnlVegBurgerLayout.setHorizontalGroup(
+            PnlVegBurgerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PnlVegBurgerLayout.createSequentialGroup()
+                .addGroup(PnlVegBurgerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(PnlVegBurgerLayout.createSequentialGroup()
+                        .addGap(17, 17, 17)
+                        .addGroup(PnlVegBurgerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(LBVegburgerIMG2)
+                            .addGroup(PnlVegBurgerLayout.createSequentialGroup()
+                                .addGap(21, 21, 21)
+                                .addComponent(BtmVegAddBurger2, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(PnlVegBurgerLayout.createSequentialGroup()
+                        .addGap(69, 69, 69)
+                        .addGroup(PnlVegBurgerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(spnVegBugerQty2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(LBVegBurgerQuantity2, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(PnlVegBurgerLayout.createSequentialGroup()
+                        .addGap(61, 61, 61)
+                        .addGroup(PnlVegBurgerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(LBVegburger2)
+                            .addComponent(LBVegburgerPrice1, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(189, Short.MAX_VALUE))
+        );
+        PnlVegBurgerLayout.setVerticalGroup(
+            PnlVegBurgerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PnlVegBurgerLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(LBVegburgerIMG2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LBVegburger2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LBVegburgerPrice1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LBVegBurgerQuantity2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(spnVegBugerQty2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(BtmVegAddBurger2)
+                .addContainerGap(30, Short.MAX_VALUE))
+        );
+
+        PnlFoodContainer.add(PnlVegBurger);
+
+        PnlChickenSoup1.setPreferredSize(new java.awt.Dimension(250, 350));
+
+        LBChickenSoup.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/soup_160x160.png"))); // NOI18N
+
+        LBChickenSoup3.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        LBChickenSoup3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LBChickenSoup3.setText("\tChickenSoup");
+
+        LBChickenSoupPrice.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        LBChickenSoupPrice.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LBChickenSoupPrice.setText("Rs : 450");
+
+        spnChickenSoupQty3.setModel(new javax.swing.SpinnerNumberModel(1, 1, 20, 1));
+
+        LBChickenSoupQuantity3.setText("Quantity");
+
+        BtmChickenSoup3.setBackground(new java.awt.Color(0, 153, 102));
+        BtmChickenSoup3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        BtmChickenSoup3.setForeground(new java.awt.Color(255, 255, 255));
+        BtmChickenSoup3.setText("Add to Cart");
+        BtmChickenSoup3.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        BtmChickenSoup3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtmChickenSoup3ActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout PnlChickenSoup1Layout = new javax.swing.GroupLayout(PnlChickenSoup1);
+        PnlChickenSoup1.setLayout(PnlChickenSoup1Layout);
+        PnlChickenSoup1Layout.setHorizontalGroup(
+            PnlChickenSoup1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PnlChickenSoup1Layout.createSequentialGroup()
+                .addGroup(PnlChickenSoup1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(PnlChickenSoup1Layout.createSequentialGroup()
+                        .addGap(17, 17, 17)
+                        .addGroup(PnlChickenSoup1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(LBChickenSoup)
+                            .addGroup(PnlChickenSoup1Layout.createSequentialGroup()
+                                .addGap(21, 21, 21)
+                                .addGroup(PnlChickenSoup1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(LBChickenSoup3)
+                                    .addComponent(BtmChickenSoup3, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                    .addGroup(PnlChickenSoup1Layout.createSequentialGroup()
+                        .addGap(69, 69, 69)
+                        .addGroup(PnlChickenSoup1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(spnChickenSoupQty3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(LBChickenSoupQuantity3, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(PnlChickenSoup1Layout.createSequentialGroup()
+                        .addGap(61, 61, 61)
+                        .addComponent(LBChickenSoupPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(189, Short.MAX_VALUE))
+        );
+        PnlChickenSoup1Layout.setVerticalGroup(
+            PnlChickenSoup1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PnlChickenSoup1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(LBChickenSoup)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LBChickenSoup3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LBChickenSoupPrice)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LBChickenSoupQuantity3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(spnChickenSoupQty3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(BtmChickenSoup3)
+                .addContainerGap(30, Short.MAX_VALUE))
+        );
+
+        PnlFoodContainer.add(PnlChickenSoup1);
+
+        PnlVegSub.setPreferredSize(new java.awt.Dimension(250, 350));
+
+        LBVegSub1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/vegetable_sub_160x160.png"))); // NOI18N
+
+        LBVegSub.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        LBVegSub.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LBVegSub.setText("VegSub");
+
+        LBVegSubPrice1.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        LBVegSubPrice1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LBVegSubPrice1.setText("Rs : 600");
+
+        spnVegSubQty4.setModel(new javax.swing.SpinnerNumberModel(1, 1, 20, 1));
+
+        spnVegSubQty.setText("Quantity");
+
+        btnAddVegisub.setBackground(new java.awt.Color(0, 153, 102));
+        btnAddVegisub.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnAddVegisub.setForeground(new java.awt.Color(255, 255, 255));
+        btnAddVegisub.setText("Add to Cart");
+        btnAddVegisub.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnAddVegisub.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAddVegisubActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout PnlVegSubLayout = new javax.swing.GroupLayout(PnlVegSub);
+        PnlVegSub.setLayout(PnlVegSubLayout);
+        PnlVegSubLayout.setHorizontalGroup(
+            PnlVegSubLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PnlVegSubLayout.createSequentialGroup()
+                .addGroup(PnlVegSubLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(PnlVegSubLayout.createSequentialGroup()
+                        .addGap(17, 17, 17)
+                        .addGroup(PnlVegSubLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(LBVegSub1)
+                            .addGroup(PnlVegSubLayout.createSequentialGroup()
+                                .addGap(21, 21, 21)
+                                .addComponent(btnAddVegisub, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(PnlVegSubLayout.createSequentialGroup()
+                        .addGap(69, 69, 69)
+                        .addGroup(PnlVegSubLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(spnVegSubQty4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(spnVegSubQty, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(PnlVegSubLayout.createSequentialGroup()
+                        .addGap(61, 61, 61)
+                        .addGroup(PnlVegSubLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(LBVegSub)
+                            .addComponent(LBVegSubPrice1, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(189, Short.MAX_VALUE))
+        );
+        PnlVegSubLayout.setVerticalGroup(
+            PnlVegSubLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PnlVegSubLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(LBVegSub1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LBVegSub, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LBVegSubPrice1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(spnVegSubQty)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(spnVegSubQty4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnAddVegisub)
+                .addContainerGap(30, Short.MAX_VALUE))
+        );
+
+        PnlFoodContainer.add(PnlVegSub);
+
+        scrollFoodMenu.setViewportView(PnlFoodContainer);
 
         javax.swing.GroupLayout PnlMenuLayout = new javax.swing.GroupLayout(PnlMenu);
         PnlMenu.setLayout(PnlMenuLayout);
@@ -435,31 +701,20 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
             .addGroup(PnlMenuLayout.createSequentialGroup()
                 .addGap(379, 379, 379)
                 .addComponent(LBFoodMenuSubtitle)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PnlMenuLayout.createSequentialGroup()
-                .addGap(78, 78, 78)
-                .addComponent(PnlBurger1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 127, Short.MAX_VALUE)
-                .addComponent(PnlPizza1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(113, 113, 113)
-                .addComponent(PnlCocacola, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(btnViewCart, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(33, 33, 33))
+                .addContainerGap(453, Short.MAX_VALUE))
+            .addGroup(PnlMenuLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(scrollFoodMenu, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         PnlMenuLayout.setVerticalGroup(
             PnlMenuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PnlMenuLayout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addComponent(LBFoodMenuSubtitle)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(PnlMenuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(PnlPizza1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(PnlBurger1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(PnlMenuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addComponent(btnViewCart, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(PnlCocacola, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(scrollFoodMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 547, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(17, Short.MAX_VALUE))
         );
 
         TabMain.addTab("FOOD MENU", PnlMenu);
@@ -474,7 +729,7 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "ITEM NAME", "ITEM PRICE", "QUANTITY", "TOTAL PRICE"
             }
         ));
         tblCart.setRowHeight(30);
@@ -568,7 +823,7 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
                                     .addComponent(btnContinueShopping)
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(btnCheckout))))))
-                .addContainerGap(49, Short.MAX_VALUE))
+                .addContainerGap(63, Short.MAX_VALUE))
         );
         PnlCartLayout.setVerticalGroup(
             PnlCartLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -771,7 +1026,7 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
             .addGroup(PnlCheckoutLayout.createSequentialGroup()
                 .addGap(136, 136, 136)
                 .addComponent(pnlCustomerDetails, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 63, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 78, Short.MAX_VALUE)
                 .addComponent(pnlOrderSummary, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(165, 165, 165))
         );
@@ -784,7 +1039,7 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
                 .addGroup(PnlCheckoutLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(pnlCustomerDetails, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(pnlOrderSummary, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(62, Short.MAX_VALUE))
+                .addContainerGap(138, Short.MAX_VALUE))
         );
 
         TabMain.addTab("CHECKOUT", PnlCheckout);
@@ -794,15 +1049,15 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addComponent(TabMain, javax.swing.GroupLayout.PREFERRED_SIZE, 1149, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(63, Short.MAX_VALUE))
+                .addGap(35, 35, 35)
+                .addComponent(TabMain, javax.swing.GroupLayout.PREFERRED_SIZE, 1164, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(43, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(TabMain, javax.swing.GroupLayout.PREFERRED_SIZE, 589, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 19, Short.MAX_VALUE)
+                .addComponent(TabMain, javax.swing.GroupLayout.PREFERRED_SIZE, 665, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         pack();
@@ -1075,6 +1330,50 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
 }
     }//GEN-LAST:event_btnPlaceOrderActionPerformed
 
+    private void BtmVegAddBurger2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtmVegAddBurger2ActionPerformed
+        // TODO add your handling code here:
+            // Get the selected quantity
+                   int quantity = (int) spnVegBugerQty2.getValue();
+
+                // Add VegBurger to the shopping cart
+                cart.addItem(vegBurger, quantity);
+
+                    // Update the cart table and total
+                    refreshCart();
+
+                    // Display a confirmation message
+                    JOptionPane.showMessageDialog(this, "VegBurger added to cart successfully!");
+    }//GEN-LAST:event_BtmVegAddBurger2ActionPerformed
+
+    private void BtmChickenSoup3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtmChickenSoup3ActionPerformed
+        // TODO add your handling code here:
+            // Get the selected quantity
+                   int quantity = (int) spnChickenSoupQty3.getValue();
+
+                // Add VegBurger to the shopping cart
+                    cart.addItem(chickenSoup, quantity);
+
+                    // Update the cart table and total
+                    refreshCart();
+
+                    // Display a confirmation message
+                    JOptionPane.showMessageDialog(this, "ChickenSoup added to cart successfully!");
+    }//GEN-LAST:event_BtmChickenSoup3ActionPerformed
+
+    private void btnAddVegisubActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddVegisubActionPerformed
+                // Get the selected quantity
+                   int quantity = (int) spnVegSubQty4.getValue();
+
+                // Add VegBurger to the shopping cart
+                    cart.addItem(vegSub, quantity);
+
+                    // Update the cart table and total
+                    refreshCart();
+
+                    // Display a confirmation message
+                    JOptionPane.showMessageDialog(this, "VegSub added to cart successfully!");
+    }//GEN-LAST:event_btnAddVegisubActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -1114,13 +1413,26 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
     private javax.swing.JButton BtmAddBurger1;
     private javax.swing.JButton BtmAddCocacola;
     private javax.swing.JButton BtmAddPizza1;
+    private javax.swing.JButton BtmChickenSoup3;
+    private javax.swing.JButton BtmVegAddBurger2;
     private javax.swing.JLabel LBBurgerQuantity1;
+    private javax.swing.JLabel LBChickenSoup;
+    private javax.swing.JLabel LBChickenSoup3;
+    private javax.swing.JLabel LBChickenSoupPrice;
+    private javax.swing.JLabel LBChickenSoupQuantity3;
     private javax.swing.JLabel LBCocacolaQuantity;
     private javax.swing.JLabel LBFoodMenuSubtitle;
     private javax.swing.JLabel LBHomeImage;
     private javax.swing.JLabel LBPizza1;
     private javax.swing.JLabel LBPizzaPrice1;
     private javax.swing.JLabel LBPizzaQuantity1;
+    private javax.swing.JLabel LBVegBurgerQuantity2;
+    private javax.swing.JLabel LBVegSub;
+    private javax.swing.JLabel LBVegSub1;
+    private javax.swing.JLabel LBVegSubPrice1;
+    private javax.swing.JLabel LBVegburger2;
+    private javax.swing.JLabel LBVegburgerIMG2;
+    private javax.swing.JLabel LBVegburgerPrice1;
     private javax.swing.JLabel LBburger1;
     private javax.swing.JLabel LBburgerIMG1;
     private javax.swing.JLabel LBburgerPrice;
@@ -1133,11 +1445,16 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
     private javax.swing.JPanel PnlBurger1;
     private javax.swing.JPanel PnlCart;
     private javax.swing.JPanel PnlCheckout;
+    private javax.swing.JPanel PnlChickenSoup1;
     private javax.swing.JPanel PnlCocacola;
+    private javax.swing.JPanel PnlFoodContainer;
     private javax.swing.JPanel PnlHome;
     private javax.swing.JPanel PnlMenu;
     private javax.swing.JPanel PnlPizza1;
+    private javax.swing.JPanel PnlVegBurger;
+    private javax.swing.JPanel PnlVegSub;
     private javax.swing.JTabbedPane TabMain;
+    private javax.swing.JButton btnAddVegisub;
     private javax.swing.JButton btnBackToCart;
     private javax.swing.JButton btnCheckout;
     private javax.swing.JButton btnClearCart;
@@ -1169,10 +1486,15 @@ public class FoodOrderringGUI extends javax.swing.JFrame {
     private javax.swing.JLabel lblSubtotalTitle;
     private javax.swing.JPanel pnlCustomerDetails;
     private javax.swing.JPanel pnlOrderSummary;
+    private javax.swing.JScrollPane scrollFoodMenu;
     private javax.swing.JSpinner spnBugerQty1;
+    private javax.swing.JSpinner spnChickenSoupQty3;
     private javax.swing.JSpinner spnCocacolaQty;
     private javax.swing.JSpinner spnNewQuantity;
     private javax.swing.JSpinner spnPizzaQty1;
+    private javax.swing.JSpinner spnVegBugerQty2;
+    private javax.swing.JLabel spnVegSubQty;
+    private javax.swing.JSpinner spnVegSubQty4;
     private javax.swing.JTable tblCart;
     private javax.swing.JTextArea txtAddress;
     private javax.swing.JTextField txtCustomerName;
