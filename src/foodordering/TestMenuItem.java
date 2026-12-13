@@ -8,7 +8,7 @@ package foodordering;
  *
  * @author kavin
  */
-public class TestMenu {
+public class TestMenuItem {
 
     public static void main(String[] args) {
 

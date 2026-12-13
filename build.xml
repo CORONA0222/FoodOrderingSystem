@@ -10,6 +10,12 @@
 <project name="FoodOrderingSystem" default="default" basedir=".">
     <description>Builds, tests, and runs the project FoodOrderingSystem.</description>
     <import file="nbproject/build-impl.xml"/>
+        <!-- Automatically copy images when running a Java file -->
+        <target name="-post-compile-single">
+            <copy todir="${build.classes.dir}/images">
+         <fileset dir="${src.dir}/images"/>
+                 </copy>
+                    </target>
     <!--
 
     There exist several targets which are by default empty and which can be 
